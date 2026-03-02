@@ -1,4 +1,7 @@
 #include <stdio.h>
+#include <time.h>
+#include <stdlib.h>
+
 void bubbleSort(int arr[], int n) {
     for (int i = 0; i < n-1; i++) {
         for (int j = 0; j < n-i-1; j++) {
@@ -20,11 +23,23 @@ void printArray(int arr[], int n) {
 }
 
 void main() {
-    int arr[] = {64, 34, 25, 12, 22, 11, 90};
-    int n = sizeof(arr)/sizeof(arr[0]);
+    clock_t startTime,endTime;
+    int n;
+    printf("Enter the size of array: ");
+    scanf("%d", &n);
+    int arr[n];
+    srand(time(NULL));   
+    for (int i = 0; i < n; i++) {
+        arr[i] = rand() % 100000; 
+    }
     printf("Unsorted array: \n");
     printArray(arr, n);
+    startTime = clock();
     bubbleSort(arr, n);
+    endTime=clock();
     printf("Sorted array: \n");
     printArray(arr, n);
+    
+    double CPU_timeUsed = ((double)(endTime-startTime))/CLOCKS_PER_SEC;
+    printf("Time:%lf",CPU_timeUsed);
 }
